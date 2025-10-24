@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM basics</title>
+    <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      padding: 20px;
+    }
+    .highlight {
+      background-color: yellow;
+      color: red;
+      font-weight: bold;
+    }
+    .info {
+      margin: 10px 0;
+      padding: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+    <h1>DOCUMENT BY OBJECT BASICS</h1>
+    <h2>What is Window?</h2>
+    <p>The window object represents your browser window or tab.
+It’s like the outer box that holds everything (HTML page, console, alert, etc.).
+In the browser, everything belongs to the window — it’s the global object.</p>
+<h2>what is Document onject?</h2>
+<p>The document object represents your web page (HTML) inside the window.
+It is part of the window object.
+Using document, JavaScript can see and change your HTML elements.</p>
+    <h2>DOM concept steps</h2>
+    <ul>
+        <li>Step 1: What is DOM?</li>
+         <li>Step 2: Think of your HTML like a Family Tree</li>
+          <li>Step 3: Parent, Child, and Sibling</li>
+           <li>Step 4: Why it’s called “Tree”?</li>
+           <p>Because just like a real tree:<br>One root (Document)<br>Many branches (Elements)<br>Each branch can have smaller branches (child elements)</p>
+            <li>Step 5: Why it’s useful?</li>
+            <p>JavaScript uses this DOM tree to:<br>
+Find elements (like document.getElementById("title"))<br>
+Change content<br>
+Add or delete HTML<br>
+Change styles</p>
+    </ul>
+    <h2>Types of DOM Methods:</h2>
+    <ol>
+        <li>getElementById() -Select one element by ID</li>
+         <li>querySelector()	-Select first element by CSS selector</li>
+          <li>querySelectorAll()	-Select all matching elements</li>
+           <li>innerHTML-	Change/add HTML content</li>
+            <li>textContent	-Change/add text only</li>
+             <li>style	-Change CSS properties</li>
+              <li>classList.toggle()-	Add/remove class dynamically</li>
+               
+</ol>
+
+  
+
+
+  <h2 id="mainTitle"> Welcome to DOM Full Demo</h2>
+
+  <div id="contentBox" class="info">
+    This is the content box.
+  </div>
+
+  <p class="info">Paragraph 1 with class "info".</p>
+  <p class="info">Paragraph 2 with class "info".</p>
+
+  <ul id="list">
+    <li>Apple</li>
+    <li>Banana</li>
+  </ul>
+
+  <!-- Buttons for each DOM method -->
+  <button onclick="useGetElementById()">getElementById()</button>
+  <button onclick="useGetElementsByClassName()">getElementsByClassName()</button>
+  <button onclick="useGetElementsByTagName()">getElementsByTagName()</button>
+  <button onclick="useQuerySelector()">querySelector()</button>
+  <button onclick="useQuerySelectorAll()">querySelectorAll()</button>
+  <button onclick="useInnerHTML()">innerHTML</button>
+  <button onclick="useTextContent()">textContent</button>
+  <button onclick="createAndAppend()">createElement + appendChild</button>
+  <button onclick="removeListItem()">removeChild()</button>
+  <button onclick="changeStyles()">Change Style</button>
+  <button onclick="toggleHighlight()">Toggle Class</button>
+
+  <script>
+    // 1️ getElementById
+    function useGetElementById() {
+      const title = document.getElementById("mainTitle");
+      title.textContent = "Changed using getElementById ";
+    }
+
+    // 2️ getElementsByClassName
+    function useGetElementsByClassName() {
+      const items = document.getElementsByClassName("info");
+      for (let i = 0; i < items.length; i++) {
+        items[i].style.border = "2px dashed blue";
+      }
+    }
+
+    // 3️getElementsByTagName
+    function useGetElementsByTagName() {
+      const listItems = document.getElementsByTagName("ul");
+      for (let i = 0; i < listItems.length; i++) {
+        listItems[i].textContent = " Fruit " + (i + 1);
+      }
+    }
+
+    // 4️ querySelector (first match)
+    function useQuerySelector() {
+      const box = document.querySelector(".info");
+      box.textContent = "Changed using querySelector (first .info)";
+    }
+
+    // 5️ querySelectorAll (all matches)
+    function useQuerySelectorAll() {
+      const paras = document.querySelectorAll(".info");
+      paras.forEach((p, i) => {
+        p.textContent = `Paragraph ${i + 1} updated using querySelectorAll`;
+      });
+    }
+
+    // 6️innerHTML (with HTML tags)
+    function useInnerHTML() {
+      const box = document.getElementById("contentBox");
+      box.innerHTML = "<strong>Bold text</strong> added using innerHTML ✨";
+    }
+
+    // 7️ textContent (plain text)
+    function useTextContent() {
+      const box = document.getElementById("contentBox");
+      box.textContent = "<strong>HTML tags shown as text</strong>";
+    }
+
+    // 8️ createElement + appendChild
+    function createAndAppend() {
+      const newItem = document.createElement("li");
+      newItem.textContent = "New Fruit Added!";
+      document.getElementById("list").appendChild(newItem);
+    }
+
+    // 9️ removeChild
+    function removeListItem() {
+      const list = document.getElementById("list");
+      if (list.lastChild) {
+        list.removeChild(list.lastChild);
+      }
+    }
+
+    //  Change inline styles
+    function changeStyles() {
+      const title = document.getElementById("mainTitle");
+      title.style.color = "blue";
+      title.style.fontSize = "28px";
+      title.style.backgroundColor = "#e0f7fa";
+    }
+
+    // 11 Toggle class (add/remove CSS class)
+    function toggleHighlight() {
+      const box = document.getElementById("contentBox");
+      box.classList.toggle("highlight");
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
